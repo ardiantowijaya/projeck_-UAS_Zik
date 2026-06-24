@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Gen Z Coffee</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- kode java script -->
+<script>
+
+let productName = "";
+let productPrice = 0;
+
+function openOrder(name, price) {
+
+    productName = name;
+    productPrice = price;
+
+    document.getElementById("selectedProduct")
+        .innerHTML =
+        "<b>Produk:</b> " + name +
+        "<br><b>Harga:</b> Rp " +
+        price.toLocaleString('id-ID');
+
+    document.getElementById("qty").value = 1;
+
+    document.getElementById("orderModal")
+        .style.display = "flex";
+}
+
+function closeOrder() {
+
+    document.getElementById("orderModal")
+        .style.display = "none";
+}
+
+function increaseQty() {
+
+    let qty =
+        parseInt(
+            document.getElementById("qty").value
+        );
+
+    document.getElementById("qty").value =
+        qty + 1;
+}
+
+function decreaseQty() {
+
+    let qty =
+        parseInt(
+            document.getElementById("qty").value
+        );
+
+    if(qty > 1){
+
+        document.getElementById("qty").value =
+            qty - 1;
+    }
+}
+
+function sendOrder() {
+
+    const qty =
+        document.getElementById("qty").value;
+
+    const address =
+        document.getElementById("address").value;
+
+    if(address.trim() === ""){
+
+        alert("Alamat wajib diisi");
+
+        return;
+    }
+
+    const total =
+        qty * productPrice;
+
+    const message =
+`Halo Gen Z Coffee
+
+Saya ingin memesan:
+
+Produk : ${productName}
+Jumlah : ${qty}
+Harga  : Rp ${productPrice.toLocaleString('id-ID')}
+Total  : Rp ${total.toLocaleString('id-ID')}
+
+Alamat Pengiriman:
+${address}
+
+Terima kasih.`;
+
+    const phone =
+        "6287864034316";
+
+    window.open(
+        `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
+}
+
+</script>
+
+<body>
+
+    <!--header-->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="img/logo-faris.png" alt="">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!--Menu-->
+
+    <section class="menu-page">
+        <div class="container">
+            <!-- <img src="img/logo-faris.png" alt=""> -->
+            <h1>GEN Z Coffee</h1>
+            <p class="subtitle">Pilihan kopi terbaik untuk menemani hari Anda</p>
+
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600" alt="Espresso">
+                    <div class="product-info">
+                        <h3>Espresso</h3>
+                        <p>Kopi hitam pekat dengan cita rasa kuat dan aroma khas.</p>
+                        <span>Rp 20.000</span>
+                        <button class="order-btn" onclick="openOrder('Espresso','20000')">Pesan Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=600" alt="Cappuccino">
+                    <div class="product-info">
+                        <h3>Cappuccino</h3>
+                        <p>Perpaduan espresso, susu, dan foam yang lembut.</p>
+                        <span>Rp 30.000</span>
+                        <button class="order-btn" onclick="openOrder('Cappuccino','30000')">Pesan Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600" alt="Latte">
+                    <div class="product-info">
+                        <h3>Caffe Latte</h3>
+                        <p>Espresso dengan susu creamy yang nikmat.</p>
+                        <span>Rp 32.000</span>
+                        <button class="order-btn" onclick="openOrder('Caffe Latte','32000')">Pesan Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQP7PzXpj11ISpb2pI5WjxOaFayqiv2w4qZxA&s"
+                        alt="Americano">
+                    <div class="product-info">
+                        <h3>Americano</h3>
+                        <p>Espresso yang dicampur air panas dengan rasa ringan.</p>
+                        <span>Rp 25.000</span>
+                        <button class="order-btn" onclick="openOrder('Americano','25000')">Pesan Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" alt="Mocha">
+                    <div class="product-info">
+                        <h3>Mocha</h3>
+                        <p>Perpaduan kopi, susu, dan cokelat premium.</p>
+                        <span>Rp 30.000</span>
+                        <button class="order-btn" onclick="openOrder('Mocha','30000')">Pesan Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Cold Brew">
+                    <div class="product-info">
+                        <h3>Cold Brew</h3>
+                        <p>Kopi dingin dengan proses ekstraksi selama 12 jam.</p>
+                        <span>Rp 38.000</span>
+                        <button class="order-btn" onclick="openOrder('Cold Brew','38000')">Pesan Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"
+                        alt="Caramel Macchiato">
+                    <div class="product-info">
+                        <h3>Caramel Macchiato</h3>
+                        <p>Latte dengan sirup karamel yang manis dan lembut.</p>
+                        <span>Rp 30.000</span>
+                        <button class="order-btn" onclick="openOrder('Caramel Macchiato','30000')">Pesan Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1521302080334-4bebac2763a6?w=600" alt="Affogato">
+                    <div class="product-info">
+                        <h3>Affogato</h3>
+                        <p>Espresso panas yang disajikan dengan es krim vanilla.</p>
+                        <span>Rp 32.000</span>
+                        <button class="order-btn" onclick="openOrder('Affogato','32000')">Pesan Sekarang</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- kode POPUP pesanan -->
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal"
+              onclick="closeOrder()">
+            &times;
+        </span>
+        <h2>Pesan Produk</h2>
+        <p id="selectedProduct"></p>
+        <div class="qty-box">
+            <button onclick="decreaseQty()">
+                -
+            </button>
+            <input
+                type="number"
+                id="qty"
+                value="1"
+                readonly>
+
+            <button onclick="increaseQty()">
+                +
+            </button>
+        </div>
+
+        <textarea
+            id="address"
+            placeholder="Masukkan alamat pengiriman..."
+            required>
+        </textarea>
+
+        <button
+            class="send-order-btn"
+            onclick="sendOrder()">
+            Kirim Pesanan
+        </button>
+    </div>
+
+</div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Gen Z Coffee. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>
